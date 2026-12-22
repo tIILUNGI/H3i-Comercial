@@ -2577,3 +2577,7 @@ body.fotos-direct .direct-photos-about { display: block; }
   pointer-events: none;
   z-index: 2;
 }
+
+
+/* Contacto sem hero */
+.contact-page-first { padding-top: calc(var(--header-h, 88px) + 28px); }
