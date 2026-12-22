@@ -13,6 +13,60 @@
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body class="page-photos">
+<div id="h3i-intro" style="position:fixed;inset:0;z-index:10000;background:#14161a;display:none;align-items:center;justify-content:center;transition:opacity .5s ease">
+  <style>
+  #h3i-intro{font-family:"Segoe UI",Roboto,system-ui,sans-serif}
+  #h3i-intro svg{width:100%;height:100%;display:block}
+  #h3i-intro .y{fill:#ecc247}#h3i-intro .l{stroke:#ecc247;stroke-width:3;fill:none}
+  #h3i-intro #car,#h3i-intro #cabo,#h3i-intro #carga,#h3i-intro #txt{transition:all 1.3s cubic-bezier(.45,0,.2,1)}
+  #h3i-intro #txt{opacity:0}#h3i-intro.fim #txt{opacity:1;transition-delay:.1s}
+  #h3i-intro #bar{transform:scaleX(0);transform-origin:40px 0;transition:transform 3.8s linear}#h3i-intro.go #bar{transform:scaleX(1)}
+  @media(prefers-reduced-motion:reduce){#h3i-intro *{transition-duration:.01s!important}}
+  </style>
+  <svg id="s" viewBox="0 0 400 640" role="img" aria-label="Uma grua coloca o logotipo H3I">
+<path class="l" d="M52 600V90M82 600V90M52 120L82 160L52 200L82 240L52 280L82 320L52 360L82 400L52 440L82 480L52 520L82 560L52 600"/>
+<path class="l" d="M18 118H372M18 96H372M67 40L18 96M67 40L330 96M67 40V96M82 118L112 96L142 118L172 96L202 118L232 96L262 118L292 96L322 118L352 96L372 118"/>
+<rect class="y" x="12" y="118" width="38" height="32" rx="3"/><rect class="y" x="30" y="598" width="74" height="12" rx="3"/>
+<g id="car" style="transform:translateX(330px)"><rect class="y" x="-14" y="118" width="28" height="12" rx="3"/>
+<line id="cabo" class="l" x1="0" y1="130" x2="0" y2="131" style="transform-origin:0 130px;transform:scaleY(150)"/>
+<g id="carga" style="transform:translateY(150px)"><path class="l" d="M-70 160L0 131L70 160"/><g class="y" transform="translate(-90 165)"><path fill-rule="evenodd" d="M0.5,2.4 0.0,3.6 0.0,111.9 0.7,114.3 1.9,115.3 6.6,116.0 13.9,115.8 16.1,114.6 16.8,113.1 17.3,91.0 17.0,71.0 18.2,65.9 19.7,63.2 26.0,56.4 28.5,54.7 34.1,52.5 40.4,52.5 48.2,55.2 50.8,57.2 54.0,60.6 55.9,64.0 57.4,68.4 59.8,85.1 62.3,92.7 64.0,96.1 67.6,101.4 73.2,107.3 78.8,111.4 81.7,112.9 86.6,114.6 101.4,117.5 108.5,117.5 116.3,116.3 120.4,115.1 128.2,111.6 132.8,109.0 139.1,104.1 146.2,96.6 151.5,88.5 159.8,72.2 161.3,71.8 162.0,73.0 162.7,77.6 162.5,113.4 163.0,115.1 164.4,116.3 177.3,116.5 178.8,115.5 179.0,40.1 178.5,38.9 176.6,38.2 166.6,38.2 162.7,39.6 160.8,41.4 136.2,82.5 132.1,88.3 128.2,92.4 124.1,95.8 118.0,99.2 111.4,101.4 105.1,102.2 100.9,102.2 95.6,101.4 90.2,99.5 86.8,97.5 80.5,91.9 77.8,88.3 76.1,85.1 74.7,80.0 74.4,70.1 72.7,59.4 70.8,54.5 68.1,50.1 61.5,43.8 56.9,41.1 51.3,39.2 44.3,38.2 34.8,38.2 27.2,39.9 17.8,45.0 17.0,44.5 17.0,3.4 16.1,1.7 13.6,1.0 3.9,1.0 1.7,1.5ZM163.7,1.2 160.3,3.4 158.1,7.8 157.9,12.2 158.1,14.8 158.8,16.3 161.5,19.2 165.2,20.9 170.3,21.2 174.6,20.2 177.6,18.0 178.8,16.3 179.5,14.1 179.8,8.5 178.8,5.8 176.4,2.9 173.2,1.0 168.1,0.2ZM83.7,1.0 82.7,2.4 82.7,5.6 83.9,8.5 85.9,10.5 91.0,11.7 116.5,11.9 118.5,13.1 118.5,14.4 117.5,16.1 106.5,28.9 101.9,33.6 100.5,35.8 98.8,40.9 99.2,46.7 100.0,47.9 102.4,49.1 116.3,50.6 121.4,52.8 124.1,54.5 128.2,58.9 131.4,65.9 133.3,67.6 135.5,66.9 138.2,63.7 142.5,56.4 142.5,53.5 141.3,51.1 138.4,47.2 134.3,43.3 128.2,39.9 120.9,37.7 119.9,36.7 119.9,36.0 122.4,32.6 137.2,15.8 139.9,12.2 141.8,7.1 141.8,3.4 141.1,1.2 139.6,0.2 138.2,0.0 85.4,0.2Z"/></g></g></g>
+<g id="txt" fill="#fff" text-anchor="middle"><text x="232" y="500" font-size="19" font-weight="700">H3I COMERCIAL LIMITADA</text><text x="232" y="528" font-size="14" fill="#ecc247">A abrir as fotografias?</text></g>
+<rect id="bar" class="y" x="40" y="624" width="320" height="4" rx="2"/>
+</svg>
+</div>
+<script>
+(function(){
+  var intro=document.getElementById('h3i-intro');
+  if(!intro) return;
+  try{
+    if(document.referrer && new URL(document.referrer).origin===location.origin){ intro.remove(); return; }
+  }catch(e){}
+  intro.style.display='flex';
+  var $=function(id){return intro.querySelector('#'+id)};
+  var t=[];
+  function p(x,y){ $('car').style.transform='translateX('+x+'px)'; $('carga').style.transform='translateY('+y+'px)'; $('cabo').style.transform='scaleY('+y+')'; }
+  function fechar(){
+    if(!intro||intro.__closing) return; intro.__closing=true;
+    t.forEach(clearTimeout);
+    intro.style.opacity='0';
+    setTimeout(function(){ if(intro && intro.parentNode) intro.remove(); }, 550);
+  }
+  function tocar(){
+    t.forEach(clearTimeout);
+    intro.classList.remove('go','fim');
+    p(330,150);
+    t=[setTimeout(function(){intro.classList.add('go');p(232,40)},100),
+       setTimeout(function(){p(232,97)},1500),
+       setTimeout(function(){intro.classList.add('fim')},2700),
+       setTimeout(fechar,4000)];
+  }
+  intro.addEventListener('click', fechar);
+  intro.addEventListener('touchstart', fechar, {passive:true});
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', tocar);
+  else tocar();
+})();
+</script>
+
   <a class="skip-link" href="#main">Saltar para o conteúdo principal</a>
   
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
@@ -389,9 +443,15 @@
         </ul>
       </div>
     </div>
-    <div class="footer-bottom">
-      <p>© <span data-year>2026</span> H3i Comercial, Lda. Todos os direitos reservados.</p>
-      <p>Angola <a href="#top">Voltar ao topo</a></p>
+        <div class="footer-bottom">
+      <p>? <span data-year>2026</span> H3i Comercial, Lda. Todos os direitos reservados.</p>
+      <p class="footer-legal-links">
+        <a href="/politica-de-privacidade">Privacidade</a>
+        <a href="/politica-de-cookies">Cookies</a>
+        <a href="/termos-e-condicoes">Termos</a>
+        <a href="#" data-open-consent>Prefer?ncias de cookies</a>
+        <a href="#top">Voltar ao topo</a>
+      </p>
     </div>
   </div>
 </footer>

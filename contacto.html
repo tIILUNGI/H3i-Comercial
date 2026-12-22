@@ -186,12 +186,20 @@
               </div>
             </div>
 
+                        <div class="form-privacy">
+              <p><strong>Informação de privacidade.</strong> Os dados inseridos neste formulário são usados apenas para preparar uma mensagem no WhatsApp com o seu pedido de contacto/assistência. Ao clicar em enviar, será aberto o WhatsApp e os dados serão transmitidos para a Meta Platforms/WhatsApp conforme o funcionamento desse serviço. A H3i Comercial não armazena estes dados em base de dados própria através deste website. Para mais informações consulte a <a href="/politica-de-privacidade">Política de Privacidade</a>.</p>
+              <label class="form-consent">
+                <input type="checkbox" id="privacidade" name="privacidade" required>
+                <span>Li e compreendi a <a href="/politica-de-privacidade">Política de Privacidade</a> e aceito que os dados indicados sejam usados para preparar e enviar o meu pedido por WhatsApp. <span class="req" aria-hidden="true">*</span></span>
+              </label>
+            </div>
+
             <div class="form-foot">
               <button class="btn btn--wa btn--lg" type="submit"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-whatsapp"></use></svg> Enviar pedido pelo WhatsApp</button>
               <span class="form-alt">Prefere e-mail? <a href="mailto:h3icomercial@hotmail.com">h3icomercial@hotmail.com</a></span>
             </div>
             <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-            <p class="form-note">Ao enviar, será aberto o WhatsApp com a sua mensagem já preenchida. Pode rever o texto antes de enviar.</p>
+            <p class="form-note">O envio só acontece depois de clicar no botão e confirmar a mensagem no WhatsApp. Não utilizamos os seus dados para marketing sem autorização separada.</p>
           </form>
         </div>
       </div>
@@ -210,8 +218,18 @@
         </div>
       </div>
       <div class="location-grid reveal">
-        <div class="location-map">
-          <iframe title="Mapa da localização da H3i Comercial na Via Expresso, Viana, Luanda" src="https://www.google.com/maps?q=-8.9720716,13.2943048&hl=pt-PT&z=17&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                <div class="location-map">
+          <div class="map-consent" data-consent-placeholder>
+            <p class="map-consent__eyebrow">Mapa Google</p>
+            <h3 class="map-consent__title">Conteúdo de terceiro bloqueado</h3>
+            <p class="map-consent__text">Para proteger a sua privacidade, o mapa do Google só é carregado após a sua autorização. Ao activar, poderão ser tratados dados pelo Google.</p>
+            <div class="map-consent__actions">
+              <button class="btn btn--white btn--sm" type="button" data-open-consent>Gerir preferências</button>
+              <a class="btn btn--outline-light btn--sm" href="https://www.google.com/maps/search/?api=1&query=-8.9720716,13.2943048" target="_blank" rel="noopener">Abrir no Google Maps</a>
+            </div>
+            <p class="map-consent__note">Pode alterar a sua escolha a qualquer momento em <a href="#" data-open-consent>Preferências de cookies</a>.</p>
+          </div>
+          <iframe title="Mapa da localização da H3i Comercial na Via Expresso, Viana, Luanda" data-consent-src="https://www.google.com/maps?q=-8.9720716,13.2943048&hl=pt-PT&z=17&output=embed" data-consent-category="functional" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen style="display:none"></iframe>
         </div>
         <aside class="location-side">
           <div class="location-block">
@@ -307,9 +325,15 @@
         </ul>
       </div>
     </div>
-    <div class="footer-bottom">
-      <p>© <span data-year>2026</span> H3i Comercial, Lda. Todos os direitos reservados.</p>
-      <p>Angola <a href="#top">Voltar ao topo</a></p>
+        <div class="footer-bottom">
+      <p>? <span data-year>2026</span> H3i Comercial, Lda. Todos os direitos reservados.</p>
+      <p class="footer-legal-links">
+        <a href="/politica-de-privacidade">Privacidade</a>
+        <a href="/politica-de-cookies">Cookies</a>
+        <a href="/termos-e-condicoes">Termos</a>
+        <a href="#" data-open-consent>Preferências de cookies</a>
+        <a href="#top">Voltar ao topo</a>
+      </p>
     </div>
   </div>
 </footer>

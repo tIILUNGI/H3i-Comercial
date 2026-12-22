@@ -1,97 +1,97 @@
-# Plano de Implementa??o
+# Plano de Implementao
 
 ## Estado
 
-- **Fase actual:** Fase 1 conclu?da (inspe??o inicial + diagn?stico). 
-- **Regra:** n?o alterar c?digo do website antes da aprova??o/seguimento das fases seguintes. Este plano define a execu??o t?cnica recomendada.
+- **Fase actual:** Fase 1 concluda (inspeo inicial + diagnstico). 
+- **Regra:** no alterar cdigo do website antes da aprovao/seguimento das fases seguintes. Este plano define a execuo tcnica recomendada.
 
-## Princ?pios de execu??o
+## Princpios de execuo
 
-1. Seguran?a > Privacidade > Integridade dos dados > Conformidade > Funcionalidade > Performance > Est?tica.
-2. N?o inventar dados legais/empresariais. Usar configura??o centralizada com `PENDING_VALIDATION` quando faltar informa??o.
-3. N?o remover funcionalidades sem compreender impacto.
-4. N?o declarar conformidade jur?dica sem valida??o profissional.
-5. Testar cada altera??o; n?o declarar testes n?o executados como passados.
+1. Segurana > Privacidade > Integridade dos dados > Conformidade > Funcionalidade > Performance > Esttica.
+2. No inventar dados legais/empresariais. Usar configurao centralizada com `PENDING_VALIDATION` quando faltar informao.
+3. No remover funcionalidades sem compreender impacto.
+4. No declarar conformidade jurdica sem validao profissional.
+5. Testar cada alterao; no declarar testes no executados como passados.
 
-## Fase 2 ? Conformidade legal (documenta??o e enquadramento)
+## Fase 2  Conformidade legal (documentao e enquadramento)
 
-**Objectivo:** mapear requisitos legais aplic?veis em Angola ?s funcionalidades reais do site.
+**Objectivo:** mapear requisitos legais aplicveis em Angola s funcionalidades reais do site.
 
 **Ficheiros a criar:**
 - `docs/MATRIZ_DE_CONFORMIDADE_LEGAL.md`
 
-**Ac??es:**
-- Confirmar identidade do respons?vel pelo tratamento (raz?o social exacta, NIF, registo, morada, contactos).
-- Mapear base legal por opera??o: contacto por WhatsApp/telefone/email, formul?rio, mapa embutido, eventual analytics futuro.
-- Avaliar obriga??es APD/notifica??o conforme Lei 22/11 (com valida??o jur?dica).
-- Avaliar regras de comunica??es electr?nicas/marketing/cookies conforme Lei 23/11.
+**Aces:**
+- Confirmar identidade do responsvel pelo tratamento (razo social exacta, NIF, registo, morada, contactos).
+- Mapear base legal por operao: contacto por WhatsApp/telefone/email, formulrio, mapa embutido, eventual analytics futuro.
+- Avaliar obrigaes APD/notificao conforme Lei 22/11 (com validao jurdica).
+- Avaliar regras de comunicaes electrnicas/marketing/cookies conforme Lei 23/11.
 - Avaliar publicidade/claims conforme Lei 9/17.
-- Registar lacunas como pend?ncias de direc??o/jur?dico.
+- Registar lacunas como pendncias de direco/jurdico.
 
-**Depend?ncias:** valida??o jur?dica; dados empresariais oficiais.
+**Dependncias:** validao jurdica; dados empresariais oficiais.
 
-## Fase 3 ? P?ginas jur?dicas e dados institucionais
+## Fase 3  Pginas jurdicas e dados institucionais
 
-**Objectivo:** publicar documenta??o legal coerente com o funcionamento real.
+**Objectivo:** publicar documentao legal coerente com o funcionamento real.
 
 **Ficheiros a criar/alterar:**
 - Criar: `politica-de-privacidade.html`, `politica-de-cookies.html`, `termos-e-condicoes.html`, `aviso-legal.html`, `politica-de-seguranca.html`, `propriedade-intelectual.html`.
 - Criar: `assets/data/company.json` (ou equivalente) para dados institucionais centralizados.
-- Alterar: geradores/templates comuns, `footer`/header, `vercel.json` se necess?rio.
+- Alterar: geradores/templates comuns, `footer`/header, `vercel.json` se necessrio.
 
-**Ac??es:**
-- Centralizar dados empresariais: nome legal, nome comercial, NIF, morada, contactos, hor?rios, representante legal (se aplic?vel), data de actualiza??o.
-- Incluir avisos "sujeito a aprova??o da direc??o e revis?o jur?dica antes da publica??o definitiva" onde apropriado.
-- Garantir links cruzados e acesso no rodap?.
-- N?o copiar pol?ticas gen?ricas.
+**Aces:**
+- Centralizar dados empresariais: nome legal, nome comercial, NIF, morada, contactos, horrios, representante legal (se aplicvel), data de actualizao.
+- Incluir avisos "sujeito a aprovao da direco e reviso jurdica antes da publicao definitiva" onde apropriado.
+- Garantir links cruzados e acesso no rodap.
+- No copiar polticas genricas.
 
-**Crit?rio de aceita??o:** p?ginas acess?veis, consistentes, sem dados fict?cios.
+**Critrio de aceitao:** pginas acessveis, consistentes, sem dados fictcios.
 
-## Fase 4 ? Privacidade e protec??o de dados
+## Fase 4  Privacidade e proteco de dados
 
-**Objectivo:** implementar transpar?ncia e controlo m?nimo de tratamento.
+**Objectivo:** implementar transparncia e controlo mnimo de tratamento.
 
 **Ficheiros a alterar/criar:**
-- `contacto.html` (camada informativa, checkbox/nota, link para pol?tica).
-- `assets/js/main.js` (gest?o de consentimento/formul?rio).
+- `contacto.html` (camada informativa, checkbox/nota, link para poltica).
+- `assets/js/main.js` (gesto de consentimento/formulrio).
 - `docs/INVENTARIO_DE_DADOS.md`
 - `docs/REGISTO_DE_TRATAMENTOS.md`
 - `docs/POLITICA_DE_RETENCAO.md`
 - `docs/PROCEDIMENTO_DIREITOS_TITULARES.md`
 
-**Ac??es:**
-- Adicionar bloco de informa??o no formul?rio: respons?vel, finalidade, base legal, conserva??o, destinat?rios (WhatsApp/Meta quando aplic?vel), direitos, contacto.
-- Adicionar checkbox de aceita??o da Pol?tica de Privacidade (n?o pr?-marcada) antes de abrir WhatsApp.
-- Adicionar op??o separada para marketing (apenas se existir uso de marketing; por defeito n?o recolher).
-- Definir conserva??o/elimina??o para pedidos recebidos por canais externos (processo operacional).
+**Aces:**
+- Adicionar bloco de informao no formulrio: responsvel, finalidade, base legal, conservao, destinatrios (WhatsApp/Meta quando aplicvel), direitos, contacto.
+- Adicionar checkbox de aceitao da Poltica de Privacidade (no pr-marcada) antes de abrir WhatsApp.
+- Adicionar opo separada para marketing (apenas se existir uso de marketing; por defeito no recolher).
+- Definir conservao/eliminao para pedidos recebidos por canais externos (processo operacional).
 - Criar procedimento para pedidos de titulares.
 
-**Risco a gerir:** formul?rio abre WhatsApp com dados em URL; minimizar dados e informar claramente.
+**Risco a gerir:** formulrio abre WhatsApp com dados em URL; minimizar dados e informar claramente.
 
-## Fase 5 ? Consent Management Platform (CMP)
+## Fase 5  Consent Management Platform (CMP)
 
-**Objectivo:** controlar cookies/scripts n?o essenciais antes de activa??o.
+**Objectivo:** controlar cookies/scripts no essenciais antes de activao.
 
 **Ficheiros a alterar/criar:**
 - `assets/js/main.js` ou `assets/js/consent.js`.
 - `assets/css/styles.css`.
-- `contacto.html` (substituir iframe por placeholder bloqueado at? consentimento).
-- Todas as p?ginas (banner/link de prefer?ncias).
+- `contacto.html` (substituir iframe por placeholder bloqueado at consentimento).
+- Todas as pginas (banner/link de preferncias).
 - `docs/INVENTARIO_DE_COOKIES.md`.
 
-**Ac??es:**
+**Aces:**
 - Implementar banner com: Aceitar todos, Rejeitar opcionais, Personalizar.
-- Categorias: estritamente necess?rios, funcionais, anal?ticos, marketing.
-- Guardar escolha (cookie/localStorage estritamente necess?rio para prefer?ncia) com data, vers?o da pol?tica e categorias.
-- Bloquear Google Maps embed at? consentimento funcional/terceiros (categoria definida e justificada).
-- Disponibilizar "Prefer?ncias de cookies" no rodap?.
-- N?o carregar scripts n?o essenciais antes de consentimento.
+- Categorias: estritamente necessrios, funcionais, analticos, marketing.
+- Guardar escolha (cookie/localStorage estritamente necessrio para preferncia) com data, verso da poltica e categorias.
+- Bloquear Google Maps embed at consentimento funcional/terceiros (categoria definida e justificada).
+- Disponibilizar "Preferncias de cookies" no rodap.
+- No carregar scripts no essenciais antes de consentimento.
 
-**Teste:** antes de consentimento, sem pedidos ao Google Maps; rejei??o persistente; altera??o posterior funcional.
+**Teste:** antes de consentimento, sem pedidos ao Google Maps; rejeio persistente; alterao posterior funcional.
 
-## Fase 6 ? Seguran?a e ciberseguran?a
+## Fase 6  Segurana e cibersegurana
 
-**Objectivo:** endurecer entrega e superf?cie de ataque.
+**Objectivo:** endurecer entrega e superfcie de ataque.
 
 **Ficheiros a alterar/criar:**
 - `vercel.json` (headers).
@@ -100,92 +100,92 @@
 - `docs/PROCEDIMENTO_DE_INCIDENTES.md`
 - `docs/PLANO_DE_BACKUP.md`
 
-**Ac??es:**
-- Configurar headers: `Content-Security-Policy` (faseada), `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options`/`frame-ancestors` via CSP, `Strict-Transport-Security` ap?s valida??o HTTPS/dom?nio.
-- CSP inicial em modo compat?vel: permitir self, fonts locais, imagens self/data conforme necess?rio; Google Maps apenas ap?s consentimento e dom?nio expl?cito.
+**Aces:**
+- Configurar headers: `Content-Security-Policy` (faseada), `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options`/`frame-ancestors` via CSP, `Strict-Transport-Security` aps validao HTTPS/domnio.
+- CSP inicial em modo compatvel: permitir self, fonts locais, imagens self/data conforme necessrio; Google Maps apenas aps consentimento e domnio explcito.
 - Rever `target="_blank"` e `rel`.
 - Adicionar `robots.txt`/`sitemap.xml` com cuidado.
-- Definir gest?o de segredos (sem segredos no repo), backups do repo/conte?do, acesso ? Vercel/GitHub.
+- Definir gesto de segredos (sem segredos no repo), backups do repo/contedo, acesso  Vercel/GitHub.
 - Plano de resposta a incidentes e contactos.
 
-**Nota:** HSTS apenas quando dom?nio final e HTTPS estiverem confirmados.
+**Nota:** HSTS apenas quando domnio final e HTTPS estiverem confirmados.
 
-## Fase 7 ? Vercel/infra
+## Fase 7  Vercel/infra
 
-**Objectivo:** deploy seguro e reproduz?vel.
+**Objectivo:** deploy seguro e reproduzvel.
 
-**Ac??es:**
+**Aces:**
 - Revisar `vercel.json` (headers, redirects, cleanUrls).
-- Confirmar dom?nio empresarial final e certificado.
-- Separar produ??o/preview.
-- Configurar vari?veis de ambiente se surgirem integra??es.
-- Desactivar exposi??o de listagens/source maps (n?o aplic?vel actualmente).
+- Confirmar domnio empresarial final e certificado.
+- Separar produo/preview.
+- Configurar variveis de ambiente se surgirem integraes.
+- Desactivar exposio de listagens/source maps (no aplicvel actualmente).
 - Definir procedimento de rollback.
 
-## Fase 8 ? SEO, acessibilidade e performance
+## Fase 8  SEO, acessibilidade e performance
 
-**Objectivo:** melhorar descoberta e qualidade sem comprometer seguran?a.
+**Objectivo:** melhorar descoberta e qualidade sem comprometer segurana.
 
-**Ac??es:**
+**Aces:**
 - Adicionar canonical, OG/Twitter, sitemap, robots, 404.
 - JSON-LD (`Organization`/`LocalBusiness`) apenas com dados validados.
-- Rever contraste, foco, teclado, sem?ntica, alt text, labels, estados.
-- Adicionar controlos de pausa do carrossel ou manter auto-rota??o conforme WCAG (avaliar).
-- Optimizar imagens (WebP/AVIF, tamanhos), PDF (compress?o/vers?o aprovada).
+- Rever contraste, foco, teclado, semntica, alt text, labels, estados.
+- Adicionar controlos de pausa do carrossel ou manter auto-rotao conforme WCAG (avaliar).
+- Optimizar imagens (WebP/AVIF, tamanhos), PDF (compresso/verso aprovada).
 - Avaliar Core Web Vitals.
 
-## Fase 9 ? Testes
+## Fase 9  Testes
 
-**Objectivo:** evid?ncia de funcionamento e seguran?a.
+**Objectivo:** evidncia de funcionamento e segurana.
 
-**Testes m?nimos:**
+**Testes mnimos:**
 - Link check interno/externo.
-- Formul?rio: valida??o, abertura WhatsApp, bloqueio sem consentimento.
-- CMP: sem terceiros antes de consentimento; rejei??o/aceita??o/persist?ncia.
+- Formulrio: validao, abertura WhatsApp, bloqueio sem consentimento.
+- CMP: sem terceiros antes de consentimento; rejeio/aceitao/persistncia.
 - Headers em deploy.
 - Lighthouse/Axe/Playwright.
 - Compatibilidade desktop/tablet/mobile.
-- `npm audit` n?o aplic?vel (sem npm); documentar.
+- `npm audit` no aplicvel (sem npm); documentar.
 
-**Entreg?vel:** `docs/RELATORIO_DE_TESTES.md` com comandos/resultados.
+**Entregvel:** `docs/RELATORIO_DE_TESTES.md` com comandos/resultados.
 
-## Fase 10 ? Documenta??o e entrega
+## Fase 10  Documentao e entrega
 
-**Entreg?veis:**
-- Auditoria t?cnica (este documento).
+**Entregveis:**
+- Auditoria tcnica (este documento).
 - Plano (este documento).
 - Matriz de conformidade legal.
-- Invent?rio de dados.
+- Inventrio de dados.
 - Registo de tratamentos.
-- Pol?tica de reten??o.
+- Poltica de reteno.
 - Procedimento direitos titulares.
-- Invent?rio de cookies.
-- Relat?rio seguran?a.
+- Inventrio de cookies.
+- Relatrio segurana.
 - Procedimento de incidentes.
 - Plano de backup.
-- Relat?rio de testes.
+- Relatrio de testes.
 - Guia de deploy.
-- Pend?ncias da direc??o.
-- Relat?rio final.
+- Pendncias da direco.
+- Relatrio final.
 
 ## Ordem recomendada (sprints)
 
-| Sprint | Escopo | Sa?da |
+| Sprint | Escopo | Sada |
 |---|---:|---|
-| S1 | Fase 2 + dados empresariais pendentes | Matriz legal + pend?ncias |
-| S2 | Fase 3 + Fase 4 | P?ginas legais + avisos no formul?rio |
+| S1 | Fase 2 + dados empresariais pendentes | Matriz legal + pendncias |
+| S2 | Fase 3 + Fase 4 | Pginas legais + avisos no formulrio |
 | S3 | Fase 5 | CMP + bloqueio Google Maps |
 | S4 | Fase 6 + Fase 7 | Headers Vercel + hardening + deploy |
 | S5 | Fase 8 | SEO/A11y/performance |
-| S6 | Fase 9 + Fase 10 | Testes + relat?rio final |
+| S6 | Fase 9 + Fase 10 | Testes + relatrio final |
 
-## Pend?ncias imediatas para a direc??o (bloqueiam publica??o final)
+## Pendncias imediatas para a direco (bloqueiam publicao final)
 
-- Confirmar denomina??o legal exacta: "H3i Comercial, Lda" vs "H3I Comercial / Grupo Ferreira & Esteves, LDA".
-- NIF, n?mero de registo comercial, morada legal/registada completa.
-- Email institucional de privacidade/contacto jur?dico.
-- Representante legal/gestor respons?vel pelo website.
-- Pol?tica de conserva??o e respons?veis internos.
-- Autoriza??o para uso de Google Maps embed ou prefer?ncia por alternativa est?tica.
-- Aprova??o jur?dica de textos legais.
-- Dom?nio empresarial final.
+- Confirmar denominao legal exacta: "H3i Comercial, Lda" vs "H3I Comercial / Grupo Ferreira & Esteves, LDA".
+- NIF, nmero de registo comercial, morada legal/registada completa.
+- Email institucional de privacidade/contacto jurdico.
+- Representante legal/gestor responsvel pelo website.
+- Poltica de conservao e responsveis internos.
+- Autorizao para uso de Google Maps embed ou preferncia por alternativa esttica.
+- Aprovao jurdica de textos legais.
+- Domnio empresarial final.

@@ -696,7 +696,7 @@
       swipe = null;
       list = [];
       if (document.fullscreenElement === dialog && document.exitFullscreen) {
-        try { document.exitFullscreen(); } catch (error) { /* sem ecrã inteiro */ }
+     document.exitFullscreen(); } catch (error) { /* sem ecrã inteiro */ }
       }
       if (lastTrigger) lastTrigger.focus({ preventScroll: true });
     });
@@ -936,7 +936,7 @@
       var serviceLabel = selected ? selected.textContent.trim() : get("servico");
 
       var lines = [
-        "Olá, H3i Comercial! Gostaria de solicitar apoio para uma operação.",
+        "Olá, H3i Comercial! Gostaria de solicitar apoio para uma opera??o.",
         "",
         "Nome: " + get("nome"),
         get("empresa") ? "Empresa: " + get("empresa") : "",
@@ -945,7 +945,7 @@
         "Serviço: " + serviceLabel,
         "Tipo de pedido: " + get("urgencia"),
         "",
-        "Detalhes da operação:",
+        "Detalhes da opera??o:",
         get("detalhes")
       ].filter(function (line) { return line !== ""; });
 
@@ -966,5 +966,178 @@
         window.location.href = url;
       }
     });
+  })();
+
+  /* ------------------------------ Consentimento de cookies --------------- */
+  (function initCookieConsent() {
+    try {
+    var KEY = "h3i_cookie_consent";
+    var VERSION = "2026-12-22";
+    var defaults = { necessary: true, functional: false, analytics: false, marketing: false };
+    var banner = null;
+
+    function load() {
+      try {
+        var raw = localStorage.getItem(KEY);
+        if (!raw) return null;
+        var data = JSON.parse(raw);
+        if (!data || data.version !== VERSION || !data.choices) return null;
+        return data;
+      } catch (e) { return null; }
+    }
+
+    function save(choices) {
+      var data = {
+        version: VERSION,
+        timestamp: new Date().toISOString(),
+        choices: {
+          necessary: true,
+          functional: !!choices.functional,
+          analytics: !!choices.analytics,
+          marketing: !!choices.marketing
+        }
+      };
+      try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
+      apply(data.choices);
+      hideBanner();
+      announce(data.choices);
+      return data;
+    }
+
+    function announce(choices) {
+      var status = $("#consentStatus");
+      if (status) status.textContent = "Preferências de cookies guardadas.";
+      document.dispatchEvent(new CustomEvent("h3i:consent", { detail: { choices: choices } }));
+    }
+
+    function apply(choices) {
+      $("[data-consent-src]").forEach(function (el) {
+        var cat = el.getAttribute("data-consent-category") || "functional";
+        var allowed = !!choices[cat];
+        var placeholder = el.parentElement && el.parentElement.querySelector("[data-consent-placeholder]");
+        if (allowed) {
+          if (!el.getAttribute("src")) {
+            var src = el.getAttribute("data-consent-src");
+            if (src) el.setAttribute("src", src);
+          }
+          el.style.display = "";
+          if (placeholder) placeholder.hidden = true;
+        } else {
+          if (el.getAttribute("src")) el.removeAttribute("src");
+          el.style.display = "none";
+          if (placeholder) placeholder.hidden = false;
+        }
+      });
+    }
+
+    function ensureBanner() {
+      if (banner) return banner;
+      banner = document.createElement("div");
+      banner.className = "consent-banner";
+      banner.id = "consentBanner";
+      banner.setAttribute("role", "dialog");
+      banner.setAttribute("aria-modal", "false");
+      banner.setAttribute("aria-label", "Preferências de cookies");
+      banner.innerHTML =
+        '<div class="consent-banner__inner">' +
+          '<div class="consent-banner__copy">' +
+            '<p class="consent-banner__eyebrow">Privacidade e cookies</p>' +
+            '<h2 class="consent-banner__title">A sua privacidade importa.</h2>' +
+            '<p class="consent-banner__text">Utilizamos cookies estritamente necessários para o funcionamento do site e, apenas com a sua autorização, recursos opcionais de terceiros como o mapa do Google. Pode aceitar, rejeitar os opcionais ou personalizar a sua escolha. Consulte a <a href="/politica-de-cookies">Política de Cookies</a> e a <a href="/politica-de-privacidade">Política de Privacidade</a>.</p>' +
+          '</div>' +
+          '<div class="consent-banner__actions">' +
+            '<button class="btn btn--white btn--sm" type="button" data-consent-accept>Aceitar todos</button>' +
+            '<button class="btn btn--outline-light btn--sm" type="button" data-consent-reject>Rejeitar opcionais</button>' +
+            '<button class="consent-banner__link" type="button" data-consent-customize>Personalizar</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="consent-panel" id="consentPanel" hidden>' +
+          '<div class="consent-panel__inner">' +
+            '<div class="consent-option">' +
+              '<div><strong>Estritamente necessários</strong><p>Sempre activos. Necessários para funções básicas e para guardar a sua escolha de cookies.</p></div>' +
+              '<span class="consent-pill">Sempre activo</span>' +
+            '</div>' +
+            '<label class="consent-option">' +
+              '<div><strong>Funcionais / terceiros</strong><p>Permitem recursos externos como o mapa do Google na página de contacto.</p></div>' +
+              '<input type="checkbox" id="consentFunctional">' +
+            '</label>' +
+            '<label class="consent-option">' +
+              '<div><strong>Analíticos</strong><p>Não utilizados actualmente. Só serão activados se forem adicionados e autorizados.</p></div>' +
+              '<input type="checkbox" id="consentAnalytics">' +
+            '</label>' +
+            '<label class="consent-option">' +
+              '<div><strong>Marketing</strong><p>Não utilizados actualmente. Só serão activados se forem adicionados e autorizados.</p></div>' +
+              '<input type="checkbox" id="consentMarketing">' +
+            '</label>' +
+            '<div class="consent-panel__actions">' +
+              '<button class="btn btn--dark btn--sm" type="button" data-consent-save>Guardar preferências</button>' +
+              '<button class="consent-banner__link" type="button" data-consent-close>Fechar</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<p class="sr-only" id="consentStatus" role="status" aria-live="polite"></p>';
+      document.body.appendChild(banner);
+
+      $("[data-consent-accept]", banner).addEventListener("click", function () { save({ necessary: true, functional: true, analytics: true, marketing: true }); });
+      $("[data-consent-reject]", banner).addEventListener("click", function () { save({ necessary: true, functional: false, analytics: false, marketing: false }); });
+      $("[data-consent-customize]", banner).addEventListener("click", function () {
+        var panel = $("#consentPanel", banner);
+        var open = panel.hasAttribute("hidden");
+        if (open) {
+          var current = (load() || { choices: defaults }).choices;
+          $("#consentFunctional", banner).checked = !!current.functional;
+          $("#consentAnalytics", banner).checked = !!current.analytics;
+          $("#consentMarketing", banner).checked = !!current.marketing;
+          panel.removeAttribute("hidden");
+        } else {
+          panel.setAttribute("hidden", "");
+        }
+      });
+      $("[data-consent-save]", banner).addEventListener("click", function () {
+        save({
+          necessary: true,
+          functional: $("#consentFunctional", banner).checked,
+          analytics: $("#consentAnalytics", banner).checked,
+          marketing: $("#consentMarketing", banner).checked
+        });
+      });
+      $("[data-consent-close]", banner).addEventListener("click", function () {
+        $("#consentPanel", banner).setAttribute("hidden", "");
+      });
+      return banner;
+    }
+
+    function showBanner() {
+      ensureBanner().classList.add("is-visible");
+    }
+    function hideBanner() {
+      if (banner) banner.classList.remove("is-visible");
+    }
+    function openPreferences() {
+      showBanner();
+      var panel = $("#consentPanel", banner);
+      var current = (load() || { choices: defaults }).choices;
+      $("#consentFunctional", banner).checked = !!current.functional;
+      $("#consentAnalytics", banner).checked = !!current.analytics;
+      $("#consentMarketing", banner).checked = !!current.marketing;
+      panel.removeAttribute("hidden");
+      window.scrollTo({ top: document.body.scrollHeight, behavior: reduceMotion ? "auto" : "smooth" });
+    }
+
+    document.addEventListener("click", function (event) {
+      var trigger = event.target.closest("[data-open-consent]");
+      if (!trigger) return;
+      event.preventDefault();
+      openPreferences();
+    });
+
+    var existing = load();
+    if (existing) {
+      apply(existing.choices);
+    } else {
+      apply(defaults);
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", showBanner);
+      else showBanner();
+    }
   })();
 })();
