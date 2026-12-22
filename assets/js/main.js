@@ -696,7 +696,7 @@
       swipe = null;
       list = [];
       if (document.fullscreenElement === dialog && document.exitFullscreen) {
-     document.exitFullscreen(); } catch (error) { /* sem ecrã inteiro */ }
+        try { document.exitFullscreen(); } catch (error) { /* sem ecr? inteiro */ }
       }
       if (lastTrigger) lastTrigger.focus({ preventScroll: true });
     });
@@ -970,7 +970,6 @@
 
   /* ------------------------------ Consentimento de cookies --------------- */
   (function initCookieConsent() {
-    try {
     var KEY = "h3i_cookie_consent";
     var VERSION = "2026-12-22";
     var defaults = { necessary: true, functional: false, analytics: false, marketing: false };

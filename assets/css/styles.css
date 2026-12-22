@@ -2533,6 +2533,12 @@ body.fotos-direct .direct-photos-bar { display: flex; }
 .direct-photos-bar__brand span { font-size: 0.82rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #183860; }
 .direct-photos-bar__note { font-size: 0.82rem; color: #627792; margin: 0; }
 
+.direct-photos-about { display: none; margin: 4px 0 22px; padding: 22px 0 20px; border-top: 1px solid rgba(24,56,96,0.10); border-bottom: 1px solid rgba(24,56,96,0.10); }
+body.fotos-direct .direct-photos-about { display: block; }
+.direct-photos-about__eyebrow { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #1a5fb4; margin: 0 0 8px; }
+.direct-photos-about__title { font-size: 1.6rem; line-height: 1.15; color: #0f2545; margin: 0 0 10px; font-weight: 800; }
+.direct-photos-about__text { font-size: 0.98rem; line-height: 1.75; color: #445b76; margin: 0; max-width: 860px; }
+
 /* Marca de ?gua nas fotos */
 .photo-card__btn { position: relative; }
 .photo-card__btn::after {
