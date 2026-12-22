@@ -936,7 +936,7 @@
       var serviceLabel = selected ? selected.textContent.trim() : get("servico");
 
       var lines = [
-        "Olá, H3i Comercial! Gostaria de solicitar apoio para uma opera??o.",
+        "Olá, H3i Comercial! Gostaria de solicitar apoio.",
         "",
         "Nome: " + get("nome"),
         get("empresa") ? "Empresa: " + get("empresa") : "",
@@ -945,7 +945,7 @@
         "Serviço: " + serviceLabel,
         "Tipo de pedido: " + get("urgencia"),
         "",
-        "Detalhes da opera??o:",
+        "Detalhes da operação:",
         get("detalhes")
       ].filter(function (line) { return line !== ""; });
 
