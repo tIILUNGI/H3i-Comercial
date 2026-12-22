@@ -2506,3 +2506,68 @@ body.viewer-open { overflow: hidden; }
   .hero-slide.is-active .hero-media img { animation: none; transform: scale(1.02); }
   .hero-track { transition: none; }
 }
+
+/* ------------------------------ Fotos: abertura directa (QR/link) ------ */
+body.fotos-direct .site-header,
+body.fotos-direct .page-hero,
+body.fotos-direct .cta-band,
+body.fotos-direct .site-footer,
+body.fotos-direct .wa-float { display: none !important; }
+body.fotos-direct .gallery-section { padding-top: 18px; padding-bottom: 28px; min-height: 100vh; background: #f3f6fb; }
+body.fotos-direct .gallery-section .section-head { display: none !important; }
+body.fotos-direct .gallery-bar { display: none !important; }
+body.fotos-direct .gallery-panel { box-shadow: none; border: 0; background: transparent; padding: 0; }
+body.fotos-direct .gallery-grid { gap: 14px; }
+body.fotos-direct .direct-photos-bar { display: flex; }
+
+.direct-photos-bar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0 18px;
+  margin-bottom: 6px;
+}
+.direct-photos-bar__brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+.direct-photos-bar__brand img { width: 54px; height: auto; display: block; }
+.direct-photos-bar__brand span { font-size: 0.82rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #183860; }
+.direct-photos-bar__note { font-size: 0.82rem; color: #627792; margin: 0; }
+
+/* Marca de ?gua nas fotos */
+.photo-card__btn { position: relative; }
+.photo-card__btn::after {
+  content: "";
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 46px;
+  height: 32px;
+  background: url("../img/logobranco.png") center / contain no-repeat;
+  opacity: 0.72;
+  filter: drop-shadow(0 1px 4px rgba(0,0,0,0.45));
+  pointer-events: none;
+  z-index: 2;
+}
+.photo-card__btn::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 42%;
+  background: linear-gradient(to top, rgba(5,16,34,0.38), rgba(5,16,34,0));
+  pointer-events: none;
+  z-index: 1;
+}
+.photo-frame { position: relative; }
+.photo-frame::after {
+  content: "";
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  width: 64px;
+  height: 44px;
+  background: url("../img/logobranco.png") center / contain no-repeat;
+  opacity: 0.72;
+  filter: drop-shadow(0 1px 4px rgba(0,0,0,0.45));
+  pointer-events: none;
+  z-index: 2;
+}

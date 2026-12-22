@@ -4,6 +4,7 @@
   try{
     if(document.referrer && new URL(document.referrer).origin===location.origin){ intro.remove(); return; }
   }catch(e){}
+  document.body.classList.add('fotos-direct');
   intro.style.display='flex';
   var $=function(id){return intro.querySelector('#'+id)};
   var t=[];
